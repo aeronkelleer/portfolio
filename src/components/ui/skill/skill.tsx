@@ -1,4 +1,4 @@
-import { AppRoute, basePath } from '@/constants/const';
+import { AppRoute } from '@/constants/const';
 import { useGlowingHover } from '@/hooks/use-glowing-hover';
 import clsx from 'clsx';
 import Image from 'next/image';
@@ -28,7 +28,7 @@ export default function Skill(skillProps: SkillProps): React.JSX.Element {
     >
       <div className={s.inner} ref={skillRef}>
         <div className={s.icon}>
-          <Image src={`${basePath}${skillIcon}`} alt={skillName} fill />
+          <Image src={skillIcon} alt={skillName} fill />
         </div>
 
         <div className={s.name}>{skillName}</div>

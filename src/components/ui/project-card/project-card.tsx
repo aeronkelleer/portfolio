@@ -1,6 +1,6 @@
 'use client';
 
-import { AppRoute, basePath } from '@/constants/const';
+import { AppRoute } from '@/constants/const';
 import { splitTextToParagraphs } from '@/utils/utils';
 import clsx from 'clsx';
 import Image from 'next/image';
@@ -32,7 +32,7 @@ export default function ProjectCard(projectCardProps: ProjectCardProps): React.J
         <div className={s.image_box}>
           <Image
             className={s.image}
-            src={`${basePath}${imgSrc}`}
+            src={imgSrc}
             alt=''
             width={417}
             height={234}

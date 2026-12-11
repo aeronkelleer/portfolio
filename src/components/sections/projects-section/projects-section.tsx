@@ -4,7 +4,7 @@ import Container from '@/components/layout/container/container';
 import ProjectsList from '@/components/layout/projects-list/projects-list';
 import Heading from '@/components/ui/heading/heading';
 import MainButton from '@/components/ui/main-button/main-button';
-import { AppRoute, basePath } from '@/constants/const';
+import { AppRoute } from '@/constants/const';
 import { useTransitionLink } from '@/hooks/use-transition-link';
 import { getCurrentLanguage } from '@/store/processes/language.slice';
 import { useAppSelector } from '@/store/store-hooks';
@@ -37,7 +37,7 @@ export default function ProjectsSection(props: ProjectsSectionProps) {
             className={s.button}
             href={AppRoute.PROJECTS}
             text='See more'
-            iconPath={`${basePath}/img/icons/go-to-arrow.svg`}
+            iconPath='/img/icons/go-to-arrow.svg'
             onMainButtonClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
               handleTransition(e, AppRoute.PROJECTS);
             }}

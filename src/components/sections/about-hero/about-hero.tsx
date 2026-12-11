@@ -2,7 +2,6 @@
 
 import Container from '@/components/layout/container/container';
 import Heading from '@/components/ui/heading/heading';
-import { basePath } from '@/constants/const';
 import { getCurrentLanguage } from '@/store/processes/language.slice';
 import { useAppSelector } from '@/store/store-hooks';
 import { MultiLangString } from '@/types/types';
@@ -26,10 +25,10 @@ export default function AboutHero(props: AboutHeroProps): React.JSX.Element {
     <section className={s.about_hero}>
       <Container>
         <div className={s.inner}>
-          <Heading className={s.heading}>{lang ==='en' ? 'About me' : 'О себе'}</Heading>
+          <Heading className={s.heading}>{lang === 'en' ? 'About me' : 'О себе'}</Heading>
           <div className={s.content}>
             <div className={s.image_wrapper}>
-              <Image src={`${basePath}/img/avatar-big.png`} alt='' width={1061} height={1108} />
+              <Image src={'/img/avatar-big.png'} alt='' width={1061} height={1108} />
             </div>
             <div className={s.text_box}>
               {splitTextToParagraphs(text[lang]).map((paragraph) => (

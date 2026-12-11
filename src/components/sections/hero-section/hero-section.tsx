@@ -4,7 +4,7 @@ import Container from '@/components/layout/container/container';
 import Background from '@/components/ui/background/background';
 import Heading from '@/components/ui/heading/heading';
 import MainButton from '@/components/ui/main-button/main-button';
-import { AppRoute, basePath, Ext } from '@/constants/const';
+import { AppRoute, Ext } from '@/constants/const';
 import { useMouseMove } from '@/hooks/use-mouse-move';
 import { getCurrentLanguage } from '@/store/processes/language.slice';
 import { useAppSelector } from '@/store/store-hooks';
@@ -61,7 +61,7 @@ export default function HeroSection(props: HeroSectionProps) {
         <div className={clsx(s.circle, s._bottom)} ref={bottomCircleRef}>
           <div className={s.circleInner} />
         </div>
-        <Image src={`${basePath}/img/bg/background.png`} alt='background' fill loading='eager' />
+        <Image src='/img/bg/background.png' alt='background' fill loading='eager' />
       </Background>
       <Container>
         <div className={s.inner}>
@@ -82,7 +82,7 @@ export default function HeroSection(props: HeroSectionProps) {
                   className={s.button}
                   href={AppRoute.PROJECTS}
                   text={lang === 'en' ? 'View Projects' : 'Смотреть проекты'}
-                  iconPath={`${basePath}/img/icons/go-to-arrow.svg`}
+                  iconPath='/img/icons/go-to-arrow.svg'
                   color='gray'
                 />
               </div>
@@ -91,7 +91,7 @@ export default function HeroSection(props: HeroSectionProps) {
                   className={s.button}
                   href={`${''}/files/Aleksandr_Kislov_Frontend_Developer_${lang}.pdf`}
                   text={lang === 'en' ? 'Download CV' : 'Скачать резюме'}
-                  iconPath={`${basePath}/img/icons/download-arrow.svg`}
+                  iconPath='/img/icons/download-arrow.svg'
                   download
                 />
               </div>
@@ -100,7 +100,7 @@ export default function HeroSection(props: HeroSectionProps) {
           <div className={s.image_box} ref={imageRef}>
             <Image
               className={s.image}
-              src={`${basePath}/img/avatar-big${Ext.PNG}`}
+              src={`/img/avatar-big${Ext.PNG}`}
               width={1080}
               height={1080}
               sizes='(max-width: 577px) max(58.925vw, 270px), 580px'

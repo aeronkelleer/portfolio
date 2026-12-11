@@ -4,7 +4,7 @@ import Container from '@/components/layout/container/container';
 import Skills from '@/components/layout/skills/skills';
 import Heading from '@/components/ui/heading/heading';
 import MainButton from '@/components/ui/main-button/main-button';
-import { AppRoute, basePath } from '@/constants/const';
+import { AppRoute } from '@/constants/const';
 import { useTransitionLink } from '@/hooks/use-transition-link';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { getCurrentLanguage } from '@/store/processes/language.slice';
@@ -78,7 +78,7 @@ export default function AboutSection(props: AboutSectionProps) {
               className={s.button}
               href={AppRoute.ABOUT}
               text={lang === 'en' ? 'Learn more' : 'Узнать больше'}
-              iconPath={`${basePath}/img/icons/go-to-arrow.svg`}
+              iconPath='/img/icons/go-to-arrow.svg'
               onMainButtonClick={(e) => {
                 handleTransition(e, AppRoute.ABOUT);
               }}

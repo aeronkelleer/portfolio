@@ -1,6 +1,6 @@
 'use client';
 
-import { basePath, LANGUAGES } from '@/constants/const';
+import { LANGUAGES } from '@/constants/const';
 import { changeLanguage, getCurrentLanguage } from '@/store/processes/language.slice';
 import { useAppDispatch, useAppSelector } from '@/store/store-hooks';
 import { Language } from '@/types/types';
@@ -20,12 +20,7 @@ export default function HeaderLang(): React.JSX.Element {
     <div className={s.headerLang}>
       <div className={s.selected}>
         <div className={s.icon}>
-          <Image
-            src={`${basePath}/img/icons/${currentLanguage.prefix}.svg`}
-            width={45}
-            height={45}
-            alt={currentLanguage.name}
-          />
+          <Image src={`/img/icons/${currentLanguage.prefix}.svg`} width={45} height={45} alt={currentLanguage.name} />
         </div>
         <div className={s.name}>{currentLanguage.prefix.toUpperCase()}</div>
       </div>
@@ -35,7 +30,7 @@ export default function HeaderLang(): React.JSX.Element {
           <div key={lang.prefix} className={s.dropdown_item}>
             <button type='button' className={s.dropdown_link} onClick={() => handleButtonClick(lang)}>
               <div className={s.icon}>
-                <Image src={`${basePath}/img/icons/${lang.prefix}.svg`} width={45} height={45} alt={lang.name} />
+                <Image src={`/img/icons/${lang.prefix}.svg`} width={45} height={45} alt={lang.name} />
               </div>
               <div className={s.dropdown_name}>{lang.prefix.toUpperCase()}</div>
             </button>

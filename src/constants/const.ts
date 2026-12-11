@@ -1,7 +1,5 @@
 import { Language } from '@/types/types';
 
-export const basePath = '';
-
 export enum AppRoute {
   MAIN = '/',
   ABOUT = '/about',

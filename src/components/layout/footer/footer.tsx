@@ -1,7 +1,6 @@
 'use client';
 
 import Heading from '@/components/ui/heading/heading';
-import { basePath } from '@/constants/const';
 import { getCurrentLanguage } from '@/store/processes/language.slice';
 import { useAppSelector } from '@/store/store-hooks';
 import { Contact } from '@/types/types';
@@ -32,7 +31,7 @@ export default function Footer(props: FooterProps): React.JSX.Element {
                 <li key={text} className={s.item}>
                   <a href={href} className={s.link} target='_blank'>
                     <div className={s.icon}>
-                      <Image src={`${basePath}${icon}`} alt='' fill />
+                      <Image src={icon} alt='' fill />
                     </div>
                     {text}
                   </a>
