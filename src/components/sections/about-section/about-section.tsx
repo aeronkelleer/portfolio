@@ -24,14 +24,11 @@ interface AboutSectionProps {
 export default function AboutSection(props: AboutSectionProps) {
   const { text, skills } = props;
 
-  const refs = {
-    section: useRef<HTMLDivElement | null>(null),
-    heading: useRef<HTMLDivElement | null>(null),
-    textBox: useRef<HTMLDivElement | null>(null),
-    skillsHeading: useRef<HTMLHeadingElement | null>(null),
-    skillsRows: useRef<(HTMLDivElement | null)[]>([]),
-    button: useRef<HTMLDivElement | null>(null),
-  };
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const textBoxRef = useRef<HTMLDivElement>(null);
+  const skillsHeadingRef = useRef<HTMLHeadingElement>(null);
+  const skillsRowsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const buttonRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     const animate = (element: HTMLDivElement | null) => {
@@ -48,13 +45,8 @@ export default function AboutSection(props: AboutSectionProps) {
       });
     };
 
-    [refs.heading.current, refs.textBox.current, refs.skillsHeading.current, refs.button.current].forEach((element) => {
-      animate(element);
-    });
-
-    refs.skillsRows.current.forEach((row) => {
-      animate(row);
-    });
+    [headingRef.current, textBoxRef.current, skillsHeadingRef.current, buttonRef.current].forEach(animate);
+    skillsRowsRef.current.forEach(animate);
   });
 
   const { handleTransition } = useTransitionLink();
@@ -63,15 +55,15 @@ export default function AboutSection(props: AboutSectionProps) {
   const lang = currentLanguage.prefix;
 
   return (
-    <section className={s.section} id='about' ref={refs.section}>
+    <section className={s.section} id='about'>
       <Container>
         <div className={s.inner}>
           <div className={s.header}>
             <div className={s.info}>
-              <Heading className={s.heading} ref={refs.heading}>
+              <Heading className={s.heading} ref={headingRef}>
                 {lang === 'en' ? 'About me' : 'О себе'}
               </Heading>
-              <div className={s.text_box} ref={refs.textBox}>
+              <div className={s.text_box} ref={textBoxRef}>
                 {splitTextToParagraphs(text[lang]).map((paragraph, index) => (
                   <p key={index} className={s.text}>
                     {paragraph}
@@ -79,9 +71,9 @@ export default function AboutSection(props: AboutSectionProps) {
                 ))}
               </div>
             </div>
-            <Skills skills={skills} refs={{ heading: refs.skillsHeading, itemRows: refs.skillsRows }} />
+            <Skills skills={skills} refs={{ heading: skillsHeadingRef, itemRows: skillsRowsRef }} />
           </div>
-          <div ref={refs.button}>
+          <div ref={buttonRef}>
             <MainButton
               className={s.button}
               href={AppRoute.ABOUT}

@@ -20,13 +20,13 @@ interface ProjectsSectionProps {
 export default function ProjectsSection(props: ProjectsSectionProps) {
   const { projects } = props;
 
-  if (!projects) return;
-
-  const projectsList = projects.slice(0, 4);
   const { handleTransition } = useTransitionLink();
 
   const currentLanguage = useAppSelector(getCurrentLanguage);
   const lang = currentLanguage.prefix;
+
+  if (!projects) return null;
+  const projectsList = projects.slice(0, 4);
 
   return (
     <section className={s.projects_section} id='projects'>

@@ -27,15 +27,14 @@ interface HeroSectionProps {
 export default function HeroSection(props: HeroSectionProps) {
   const { heading, text } = props;
 
-  const refs = {
-    section: useRef<HTMLDivElement | null>(null),
-    heading: useRef<HTMLHeadingElement | null>(null),
-    text: useRef<HTMLDivElement | null>(null),
-    button_projects: useRef<HTMLDivElement | null>(null),
-    button_cv: useRef<HTMLDivElement | null>(null),
-    image: useRef<HTMLDivElement | null>(null),
-    circles: [useRef<HTMLDivElement | null>(null), useRef<HTMLDivElement | null>(null)],
-  };
+  const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+  const projectsButtonRef = useRef<HTMLDivElement>(null);
+  const cvButtonRef = useRef<HTMLDivElement>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
+  const topCircleRef = useRef<HTMLDivElement>(null);
+  const bottomCircleRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     gsap
@@ -45,27 +44,27 @@ export default function HeroSection(props: HeroSectionProps) {
           ease: 'power2.out',
         },
       })
-      .to(refs.section.current, {
+      .to(sectionRef.current, {
         autoAlpha: 1,
       })
-      .from(refs.heading.current, {
+      .from(headingRef.current, {
         xPercent: -25,
         opacity: 0,
       })
-      .from(refs.text.current, {
+      .from(textRef.current, {
         xPercent: -25,
         opacity: 0,
       })
-      .from(refs.button_projects.current, {
+      .from(projectsButtonRef.current, {
         xPercent: -25,
         opacity: 0,
       })
-      .from(refs.button_cv.current, {
+      .from(cvButtonRef.current, {
         xPercent: -25,
         opacity: 0,
       })
       .from(
-        refs.image.current,
+        imageRef.current,
         {
           scale: 0.99,
           opacity: 0,
@@ -73,31 +72,31 @@ export default function HeroSection(props: HeroSectionProps) {
         },
         '<',
       )
-      .from(refs.circles[0].current, {
+      .from(topCircleRef.current, {
         scale: 0.5,
         opacity: 0,
         ease: 'back',
       })
-      .from(refs.circles[1].current, {
+      .from(bottomCircleRef.current, {
         scale: 0.5,
         opacity: 0,
         ease: 'back',
       });
   });
 
-  useMouseMove(refs.circles[0], 10);
-  useMouseMove(refs.circles[1], 20);
+  useMouseMove(topCircleRef, 10);
+  useMouseMove(bottomCircleRef, 20);
 
   const currentLanguage = useAppSelector(getCurrentLanguage);
   const lang = currentLanguage.prefix;
 
   return (
-    <section className={clsx(s.section)} ref={refs.section}>
+    <section className={clsx(s.section)} ref={sectionRef}>
       <Background className={s.bg}>
-        <div className={clsx(s.circle, s._top)} ref={refs.circles[0]}>
+        <div className={clsx(s.circle, s._top)} ref={topCircleRef}>
           <div className={s.circleInner} />
         </div>
-        <div className={clsx(s.circle, s._bottom)} ref={refs.circles[1]}>
+        <div className={clsx(s.circle, s._bottom)} ref={bottomCircleRef}>
           <div className={s.circleInner} />
         </div>
         <Image src={`${basePath}/img/bg/background.png`} alt='background' fill loading='eager' />
@@ -105,10 +104,10 @@ export default function HeroSection(props: HeroSectionProps) {
       <Container>
         <div className={s.inner}>
           <div className={s.info}>
-            <Heading className={s.heading} ref={refs.heading} type='main'>
+            <Heading className={s.heading} ref={headingRef} type='main'>
               {heading[lang]}
             </Heading>
-            <div className={s.text_box} ref={refs.text}>
+            <div className={s.text_box} ref={textRef}>
               {splitTextToParagraphs(text[lang]).map((item, index) => (
                 <p key={index} className={s.text}>
                   {item}
@@ -116,7 +115,7 @@ export default function HeroSection(props: HeroSectionProps) {
               ))}
             </div>
             <div className={s.button_box}>
-              <div className={s.button_wrapper} ref={refs.button_projects}>
+              <div className={s.button_wrapper} ref={projectsButtonRef}>
                 <MainButton
                   className={s.button}
                   href={AppRoute.PROJECTS}
@@ -125,7 +124,7 @@ export default function HeroSection(props: HeroSectionProps) {
                   color='gray'
                 />
               </div>
-              <div className={s.button_wrapper} ref={refs.button_cv}>
+              <div className={s.button_wrapper} ref={cvButtonRef}>
                 <MainButton
                   className={s.button}
                   href={`${''}/files/aleksandr_shirokov_cv_${lang}.pdf`}
@@ -136,7 +135,7 @@ export default function HeroSection(props: HeroSectionProps) {
               </div>
             </div>
           </div>
-          <div className={s.image_box} ref={refs.image}>
+          <div className={s.image_box} ref={imageRef}>
             <Picture
               className={s.image}
               src={`${basePath}/img/avatar-big`}
