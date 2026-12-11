@@ -76,15 +76,16 @@
   }
 }
 
-.link_icon {
+.icon {
+  position: relative;
+  flex-shrink: 0;
   @include square(24px);
 
   @include MEDIA($TAB_WIDTH) {
     @include square(adapt(24px, 20px));
   }
 
-  path {
-    fill: #fff;
-    transition: all 250ms;
+  img {
+    object-fit: contain;
   }
 }
