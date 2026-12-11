@@ -1,6 +1,6 @@
 import { Language } from '@/types/types';
 
-export const basePath = process.env.NODE_ENV === 'production' ? '/portfolio' : '';
+export const basePath = '';
 
 export enum AppRoute {
   MAIN = '/',

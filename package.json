@@ -3,11 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
+    "dev": "npm run clean && next dev",
+    "clean": "node -e \"const fs = require('node:fs'); ['.next', 'tsconfig.tsbuildinfo', '.eslintcache'].forEach((path) => fs.rmSync(path, { recursive: true, force: true }))\"",
+    "clean:cache": "node -e \"const fs = require('node:fs'); ['.next/cache', 'tsconfig.tsbuildinfo', '.eslintcache'].forEach((path) => fs.rmSync(path, { recursive: true, force: true }))\"",
+    "prebuild": "npm run clean",
+    "build": "next build",
+    "postbuild": "npm run clean:cache",
     "start": "next start",
     "lint": "eslint .",
-    "export": "next build"
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit",
+    "preview": "npm run build && npm run start"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

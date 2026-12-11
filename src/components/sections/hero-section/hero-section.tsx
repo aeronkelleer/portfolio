@@ -1,13 +1,11 @@
 'use client';
 
 import Container from '@/components/layout/container/container';
-import Picture from '@/components/shared/picture/picture';
 import Background from '@/components/ui/background/background';
 import Heading from '@/components/ui/heading/heading';
 import MainButton from '@/components/ui/main-button/main-button';
 import { AppRoute, basePath, Ext } from '@/constants/const';
 import { useMouseMove } from '@/hooks/use-mouse-move';
-import { gsap, useGSAP } from '@/lib/gsap';
 import { getCurrentLanguage } from '@/store/processes/language.slice';
 import { useAppSelector } from '@/store/store-hooks';
 import { MultiLangString } from '@/types/types';
@@ -16,6 +14,7 @@ import clsx from 'clsx';
 import Image from 'next/image';
 import { useRef } from 'react';
 import s from './hero-section.module.scss';
+import { useAnimation } from './use-animation';
 
 // @======================== HeroSection ========================@ //
 
@@ -27,61 +26,24 @@ interface HeroSectionProps {
 export default function HeroSection(props: HeroSectionProps) {
   const { heading, text } = props;
 
-  const sectionRef = useRef<HTMLElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-  const projectsButtonRef = useRef<HTMLDivElement>(null);
-  const cvButtonRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
-  const topCircleRef = useRef<HTMLDivElement>(null);
-  const bottomCircleRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
+  const textRef = useRef<HTMLDivElement | null>(null);
+  const projectsButtonRef = useRef<HTMLDivElement | null>(null);
+  const cvButtonRef = useRef<HTMLDivElement | null>(null);
+  const imageRef = useRef<HTMLDivElement | null>(null);
+  const topCircleRef = useRef<HTMLDivElement | null>(null);
+  const bottomCircleRef = useRef<HTMLDivElement | null>(null);
 
-  useGSAP(() => {
-    gsap
-      .timeline({
-        defaults: {
-          duration: 0.3,
-          ease: 'power2.out',
-        },
-      })
-      .to(sectionRef.current, {
-        autoAlpha: 1,
-      })
-      .from(headingRef.current, {
-        xPercent: -25,
-        opacity: 0,
-      })
-      .from(textRef.current, {
-        xPercent: -25,
-        opacity: 0,
-      })
-      .from(projectsButtonRef.current, {
-        xPercent: -25,
-        opacity: 0,
-      })
-      .from(cvButtonRef.current, {
-        xPercent: -25,
-        opacity: 0,
-      })
-      .from(
-        imageRef.current,
-        {
-          scale: 0.99,
-          opacity: 0,
-          xPercent: 2,
-        },
-        '<',
-      )
-      .from(topCircleRef.current, {
-        scale: 0.5,
-        opacity: 0,
-        ease: 'back',
-      })
-      .from(bottomCircleRef.current, {
-        scale: 0.5,
-        opacity: 0,
-        ease: 'back',
-      });
+  useAnimation({
+    sectionRef,
+    headingRef,
+    textRef,
+    projectsButtonRef,
+    cvButtonRef,
+    imageRef,
+    topCircleRef,
+    bottomCircleRef,
   });
 
   useMouseMove(topCircleRef, 10);
@@ -136,11 +98,15 @@ export default function HeroSection(props: HeroSectionProps) {
             </div>
           </div>
           <div className={s.image_box} ref={imageRef}>
-            <Picture
+            <Image
               className={s.image}
-              src={`${basePath}/img/avatar-big`}
-              extensions={[Ext.WEBP, Ext.PNG]}
-              size={[1080]}
+              src={`${basePath}/img/avatar-big${Ext.PNG}`}
+              width={1080}
+              height={1080}
+              sizes='(max-width: 577px) max(58.925vw, 270px), 580px'
+              alt=''
+              loading='eager'
+              fetchPriority='high'
             />
           </div>
         </div>
