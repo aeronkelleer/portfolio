@@ -127,7 +127,7 @@ export default function HeroSection(props: HeroSectionProps) {
               <div className={s.button_wrapper} ref={cvButtonRef}>
                 <MainButton
                   className={s.button}
-                  href={`${''}/files/aleksandr_shirokov_cv_${lang}.pdf`}
+                  href={`${''}/files/Aleksandr_Kislov_Frontend_Developer_${lang}.pdf`}
                   text={lang === 'en' ? 'Download CV' : 'Скачать резюме'}
                   iconPath={`${basePath}/img/icons/download-arrow.svg`}
                   download
