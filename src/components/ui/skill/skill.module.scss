@@ -55,7 +55,6 @@
   border-radius: 16px;
   background-color: var(--gray);
   backdrop-filter: blur(max(0.417vw, 6px));
-  letter-spacing: 0.8;
   transition: all 250ms;
 
   @include MEDIA($CONT_WIDTH) {
@@ -78,6 +77,8 @@
 }
 
 .icon {
+  flex-shrink: 0;
+  position: relative;
   @include square(24px);
 
   @include MEDIA($CONT_WIDTH) {
@@ -85,13 +86,13 @@
   }
 
   img {
-    @include square(100%);
+    object-fit: contain;
   }
 }
 
 .name {
-  font-size: 16px;
   cursor: default;
+  font-size: 16px;
 
   @include MEDIA($CONT_WIDTH) {
     font-size: adapt(16px, 14px);

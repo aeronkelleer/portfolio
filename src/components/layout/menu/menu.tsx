@@ -19,7 +19,7 @@ type MenuProps = {
   className: string;
 };
 
-function Menu(menuProps: MenuProps): React.JSX.Element {
+export default function Menu(menuProps: MenuProps): React.JSX.Element {
   const { className } = menuProps;
 
   const { handleTransition } = useTransitionLink();
@@ -62,4 +62,3 @@ function Menu(menuProps: MenuProps): React.JSX.Element {
     </div>
   );
 }
-export default Menu;

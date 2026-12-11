@@ -1,5 +1,3 @@
-// ^======================== header-socials ========================^ //
-
 .headerSocials {
   flex: 1 1 auto;
   max-width: 350px;
@@ -28,24 +26,17 @@
   display: block;
   aspect-ratio: 1;
   width: 24px;
+  background-color: var(--secondary);
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  transition: background-color 300ms;
 
   @include MEDIA($CONT_WIDTH) {
     width: adapt(24px, 20px);
   }
 
-  svg {
-    width: 100%;
-    height: 100%;
-  }
-
-  svg path {
-    transition: all .3s;
-    fill: var(--secondary)
-  }
-
   &:hover {
-    svg path {
-      fill: var(--orange);
-    }
+    background-color: var(--orange);
   }
 }

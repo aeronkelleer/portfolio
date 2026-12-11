@@ -3,12 +3,9 @@ import type { NextConfig } from 'next';
 import path from 'path';
 
 const nextConfig: NextConfig = {
-  output: 'export',
+  // output: 'export',
   basePath: basePath,
   reactStrictMode: true,
-  images: {
-    unoptimized: true,
-  },
   sassOptions: {
     loadPaths: [path.join(__dirname, 'src/styles').replace(/\\/g, '/')],
     additionalData: `@use 'abstracts' as *;`,
