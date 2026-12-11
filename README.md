@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Александр Кислов
 
-## Getting Started
+**Frontend-разработчик · React · Next.js · TypeScript**
 
-First, run the development server:
+Занимаюсь коммерческой frontend-разработкой с 2023 года. Разрабатываю интерфейсы на React и Next.js, использую TypeScript, Redux Toolkit и SCSS Modules.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Уделяю внимание архитектуре компонентов, переиспользуемости кода и поддерживаемости проектов.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Технологии
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Языки:** JavaScript, TypeScript, HTML
+- **Фреймворки и библиотеки:** React, Next.js, Redux Toolkit
+- **Стилизация:** SCSS, CSS Modules
+- **Инструменты:** Git, Vite
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Избранные проекты
 
-## Learn More
+### [Circular Calendar](https://github.com/aeronkelleer/circular-calendar)
 
-To learn more about Next.js, take a look at the following resources:
+Интерактивный круговой календарь на React, TypeScript и SVG. Поддерживает вращение колеса перетаскиванием, переключение годов и визуализацию сезонных изменений.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### [Shared Components](https://github.com/aeronkelleer/shared_components)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Коллекция переиспользуемых React-компонентов, SCSS-утилит и скриптов для автоматизации frontend-разработки. Включает CLI для переноса компонентов и других ресурсов в проекты.
 
-## Deploy on Vercel
+### [Next.js Starter Template](https://github.com/aeronkelleer/next_template)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Стартовый шаблон Next.js, используемый в коммерческих проектах. Включает TypeScript, SCSS, Redux Toolkit и инструменты автоматизации разработки.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### [Vite Starter Template](https://github.com/aeronkelleer/vite_template)
+
+Стартовый шаблон для React-проектов на Vite с TypeScript, SCSS и предварительно настроенными инструментами разработки.
+
+## Контакты
+
+- **Портфолио:** https://aeronkelleer.github.io/portfolio/
